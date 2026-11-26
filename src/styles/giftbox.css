@@ -1,0 +1,538 @@
+/* 3D Interactive Animated Gift Box Styles */
+
+.giftbox-wrapper {
+  perspective: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  padding: 30px 10px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* Background Aura */
+.giftbox-aura {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--box-color, #ff8fa3) 0%, rgba(255,255,255,0) 70%);
+  opacity: 0.35;
+  filter: blur(40px);
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+/* Closed Box Container */
+.giftbox-stage {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.giftbox-stage:hover:not(.is-opened) {
+  transform: scale(1.05) translateY(-6px);
+}
+
+.giftbox-stage:active:not(.is-opened) {
+  transform: scale(0.96);
+}
+
+/* Box Body */
+.giftbox-body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 145px;
+  background-color: var(--box-color, #ff8fa3);
+  border-radius: 14px;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.15),
+    inset 0 -10px 20px rgba(0, 0, 0, 0.1),
+    inset 0 4px 10px rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Vertical & Horizontal Ribbons on Box Body */
+.giftbox-body .ribbon-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 100%;
+  background-color: var(--ribbon-color, #ffd166);
+  box-shadow: 
+    0 0 10px rgba(0, 0, 0, 0.1),
+    inset 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+.giftbox-body .ribbon-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 36px;
+  background-color: var(--ribbon-color, #ffd166);
+  box-shadow: 
+    0 0 10px rgba(0, 0, 0, 0.1),
+    inset 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+/* Box Lid */
+.giftbox-lid {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 44px;
+  background-color: var(--box-color, #ff8fa3);
+  border-radius: 10px;
+  box-shadow: 
+    0 6px 18px rgba(0, 0, 0, 0.18),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.1),
+    inset 0 4px 10px rgba(255, 255, 255, 0.4);
+  z-index: 10;
+  transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center bottom;
+}
+
+/* Lid Ribbon */
+.giftbox-lid .ribbon-lid-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 100%;
+  background-color: var(--ribbon-color, #ffd166);
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+/* 3D Bow on Lid */
+.giftbox-bow {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86px;
+  height: 42px;
+  pointer-events: none;
+}
+
+.giftbox-bow .bow-loop {
+  position: absolute;
+  width: 40px;
+  height: 28px;
+  border: 7px solid var(--ribbon-color, #ffd166);
+  border-radius: 50% 50% 20% 50%;
+  top: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.giftbox-bow .bow-loop.left {
+  left: 5px;
+  transform: rotate(-30deg) skewX(10deg);
+}
+
+.giftbox-bow .bow-loop.right {
+  right: 5px;
+  border-radius: 50% 50% 50% 20%;
+  transform: rotate(30deg) skewX(-10deg);
+}
+
+.giftbox-bow .bow-knot {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  background-color: var(--ribbon-color, #ffd166);
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+/* Gift Tag */
+.gift-tag {
+  position: absolute;
+  top: 80px;
+  right: 6px;
+  background: #ffffff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #33213a;
+  transform: rotate(10deg);
+  border-left: 3px solid var(--ribbon-color, #ffd166);
+  z-index: 12;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gift-tag::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -7px;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--ribbon-color, #ffd166);
+  border-radius: 50%;
+}
+
+/* Pulsing "Tap the box to open your surprise" callout */
+.tap-to-open-hint {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-pink-600);
+  box-shadow: 0 4px 18px rgba(255, 117, 143, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 15;
+}
+
+/* Bursting Emojis on Opening */
+@keyframes emojiFloatBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(var(--tx, -50%), var(--ty, -60px)) scale(1.3) rotate(var(--rot, 0deg));
+  }
+  80% {
+    opacity: 0.9;
+    transform: translate(var(--tx, -50%), calc(var(--ty, -60px) - 20px)) scale(1.1) rotate(var(--rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, -50%), calc(var(--ty, -60px) - 50px)) scale(0.8) rotate(var(--rot, 0deg));
+  }
+}
+
+.burst-emoji-container {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.bursting-emoji {
+  position: absolute;
+  font-size: 1.8rem;
+  pointer-events: none;
+  animation: emojiFloatBurst 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Unboxing Triggered States */
+.giftbox-stage.is-opened .giftbox-lid {
+  transform: translateX(-50%) translateY(-120px) rotate(-24deg) scale(0.85);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.giftbox-stage.is-opened .gift-tag {
+  opacity: 0;
+  transform: rotate(45deg) translateY(-30px);
+}
+
+.giftbox-stage.is-opened .tap-to-open-hint {
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+}
+
+.giftbox-stage.is-opened .giftbox-body {
+  transform: translateX(-50%) scale(0.92);
+  opacity: 0.85;
+}
+
+/* Staged Reveal Card Animations */
+@keyframes stageFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.revealed-card-container {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 16px;
+  animation: stageFadeSlide 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-sizing: border-box;
+}
+
+.revealed-card {
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 32px 28px;
+  box-shadow: 
+    0 18px 45px rgba(180, 140, 160, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Staggered Content Stages */
+.stage-step-1 {
+  animation: stageFadeSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.15s;
+}
+
+.stage-step-2 {
+  animation: stageFadeSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.35s;
+}
+
+.stage-step-3 {
+  animation: stageFadeSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.55s;
+}
+
+.stage-step-4 {
+  animation: stageFadeSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.75s;
+}
+
+.stage-step-5 {
+  animation: stageFadeSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.95s;
+}
+
+/* Polaroid Photo */
+.polaroid-frame {
+  background: #ffffff;
+  padding: 10px 10px 24px 10px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  margin: 12px auto;
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease;
+  max-width: 260px;
+  width: 90%;
+  border: 1px solid #f1f1f1;
+  box-sizing: border-box;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.revealed-message {
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--color-text-main);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  margin: 16px 0;
+}
+
+.revealed-signature {
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  color: var(--color-pink-500);
+  margin-top: 14px;
+  word-break: break-word;
+}
+
+/* ==========================================================
+   MOBILE RESPONSIVENESS & TOUCH OPTIMIZATION (320px - 480px)
+   ========================================================== */
+
+@media (max-width: 480px) {
+  .giftbox-wrapper {
+    padding: 20px 4px;
+  }
+
+  .giftbox-stage {
+    width: 185px;
+    height: 185px;
+  }
+
+  .giftbox-body {
+    width: 160px;
+    height: 130px;
+  }
+
+  .giftbox-body .ribbon-v {
+    width: 32px;
+  }
+
+  .giftbox-body .ribbon-h {
+    height: 32px;
+  }
+
+  .giftbox-lid {
+    width: 178px;
+    height: 38px;
+    top: 32px;
+  }
+
+  .giftbox-lid .ribbon-lid-v {
+    width: 32px;
+  }
+
+  .giftbox-bow {
+    top: -24px;
+    width: 76px;
+    height: 36px;
+  }
+
+  .giftbox-bow .bow-loop {
+    width: 34px;
+    height: 24px;
+    border-width: 6px;
+  }
+
+  .tap-to-open-hint {
+    font-size: 0.82rem;
+    padding: 7px 14px;
+    bottom: -36px;
+  }
+
+  .revealed-card-container {
+    padding: 0 4px;
+    margin-top: 12px;
+  }
+
+  .revealed-card {
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+
+  .revealed-message {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin: 12px 0;
+  }
+
+  .revealed-signature {
+    font-size: 1.35rem;
+    margin-top: 10px;
+  }
+
+  .polaroid-frame {
+    max-width: 220px;
+    padding: 8px 8px 18px 8px;
+  }
+
+  .polaroid-img {
+    height: 160px;
+  }
+}
+
+/* Ultra-small mobile width: 320px */
+@media (max-width: 350px) {
+  .giftbox-stage {
+    width: 165px;
+    height: 165px;
+  }
+
+  .giftbox-body {
+    width: 145px;
+    height: 120px;
+  }
+
+  .giftbox-lid {
+    width: 160px;
+    height: 34px;
+    top: 28px;
+  }
+
+  .tap-to-open-hint {
+    font-size: 0.76rem;
+    padding: 6px 10px;
+  }
+
+  .revealed-card {
+    padding: 18px 12px;
+  }
+
+  .revealed-message {
+    font-size: 0.95rem;
+  }
+
+  .revealed-signature {
+    font-size: 1.25rem;
+  }
+}
+
+/* Reduced Motion Mode */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .bursting-emoji {
+    animation: none !important;
+  }
+
+  .giftbox-stage {
+    transition: none !important;
+  }
+
+  .stage-step-1,
+  .stage-step-2,
+  .stage-step-3,
+  .stage-step-4,
+  .stage-step-5 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

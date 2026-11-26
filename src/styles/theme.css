@@ -1,0 +1,348 @@
+/* Theme Variables & Pastel Palette */
+:root {
+  /* Pastel Primary Palette */
+  --color-pink-50: #fff5f7;
+  --color-pink-100: #ffe3e8;
+  --color-pink-200: #ffccd5;
+  --color-pink-300: #ffb3c1;
+  --color-pink-400: #ff8fa3;
+  --color-pink-500: #ff758f;
+  --color-pink-600: #e05770;
+
+  /* Pastel Lavender Palette */
+  --color-lavender-50: #faf5ff;
+  --color-lavender-100: #f3e8ff;
+  --color-lavender-200: #e9d5ff;
+  --color-lavender-300: #d8b4fe;
+  --color-lavender-400: #c084fc;
+  --color-lavender-500: #a855f7;
+
+  /* Pastel Cream & Vanilla */
+  --color-cream-50: #fffdfa;
+  --color-cream-100: #fff9f0;
+  --color-cream-200: #fef3e2;
+  --color-cream-300: #faebd7;
+
+  /* Pastel Mint & Sage */
+  --color-mint-50: #f0fdf4;
+  --color-mint-100: #dcfce7;
+  --color-mint-200: #bbf7d0;
+  --color-mint-300: #86efac;
+
+  /* Pastel Peach & Coral */
+  --color-peach-50: #fff7ed;
+  --color-peach-100: #ffedd5;
+  --color-peach-200: #fed7aa;
+  --color-peach-300: #fdba74;
+
+  /* Text & Neutral Colors */
+  --color-text-main: #33213a;
+  --color-text-muted: #6b5876;
+  --color-text-light: #9c8a9e;
+  --color-bg-page: #faf7f5;
+  --color-card-bg: #ffffff;
+  --color-border: #f0e4ec;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(180, 140, 160, 0.08);
+  --shadow-md: 0 8px 24px rgba(180, 140, 160, 0.12);
+  --shadow-lg: 0 16px 40px rgba(180, 140, 160, 0.16);
+  --shadow-glow-pink: 0 0 25px rgba(255, 143, 163, 0.4);
+  --shadow-glow-lavender: 0 0 25px rgba(192, 132, 252, 0.4);
+
+  /* Fonts */
+  --font-heading: 'Fredoka', cursive, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Caveat', cursive;
+  --font-serif: 'Playfair Display', serif;
+  --font-pacifico: 'Pacifico', cursive;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+}
+
+/* Global Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-main);
+  background-color: var(--color-bg-page);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Cute Pastel Background Gradients */
+.bg-pastel-mesh {
+  background-color: #fdf8f5;
+  background-image: 
+    radial-gradient(at 10% 10%, rgba(255, 204, 213, 0.6) 0px, transparent 50%),
+    radial-gradient(at 90% 15%, rgba(233, 213, 255, 0.6) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(254, 243, 226, 0.5) 0px, transparent 50%),
+    radial-gradient(at 80% 85%, rgba(220, 252, 231, 0.5) 0px, transparent 50%),
+    radial-gradient(at 15% 85%, rgba(255, 237, 213, 0.6) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text-main);
+  line-height: 1.25;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-pacifico {
+  font-family: var(--font-pacifico);
+}
+
+/* Cute Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-decoration: none;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff8fa3, #ff758f);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(255, 117, 143, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ff758f, #e05770);
+  box-shadow: 0 6px 20px rgba(255, 117, 143, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #e9d5ff, #d8b4fe);
+  color: #4c1d95;
+  box-shadow: 0 4px 15px rgba(216, 180, 254, 0.35);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #d8b4fe, #c084fc);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(216, 180, 254, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--color-text-main);
+  border: 2px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-pink-300);
+  background: var(--color-pink-50);
+  color: var(--color-pink-600);
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+}
+
+.btn-whatsapp:hover {
+  background: #20ba59;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-instagram {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(220, 39, 67, 0.35);
+}
+
+.btn-instagram:hover {
+  opacity: 0.95;
+  box-shadow: 0 6px 20px rgba(220, 39, 67, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  padding: 16px 32px;
+  font-size: 1.15rem;
+}
+
+/* Card Styles */
+.card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-pink {
+  background: var(--color-pink-100);
+  color: var(--color-pink-600);
+}
+
+.badge-lavender {
+  background: var(--color-lavender-100);
+  color: #7e22ce;
+}
+
+.badge-mint {
+  background: var(--color-mint-100);
+  color: #15803d;
+}
+
+/* Form Controls */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-bottom: 8px;
+}
+
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-border);
+  background: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--color-pink-400);
+  box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.18);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Utilities */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.flex-col { flex-direction: column; }
+.gap-2 { gap: 8px; }
+.gap-4 { gap: 16px; }
+.gap-6 { gap: 24px; }
+.gap-8 { gap: 32px; }
+.text-center { text-align: center; }
+
+/* Responsive Nav Bar */
+.desktop-nav {
+  display: flex;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none !important;
+  }
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+}
+
+/* Background Theme Variations */
+.bg-soft-cream {
+  background-color: #fffdf7;
+  background-image: radial-gradient(at 20% 20%, rgba(254, 243, 226, 0.8) 0px, transparent 60%),
+                    radial-gradient(at 80% 80%, rgba(255, 228, 230, 0.6) 0px, transparent 60%);
+  background-attachment: fixed;
+}
+
+.bg-starry-lavender {
+  background-color: #faf5ff;
+  background-image: radial-gradient(at 15% 15%, rgba(233, 213, 255, 0.8) 0px, transparent 60%),
+                    radial-gradient(at 85% 85%, rgba(255, 204, 213, 0.6) 0px, transparent 60%);
+  background-attachment: fixed;
+}
+
+.bg-mint-fresh {
+  background-color: #f0fdf4;
+  background-image: radial-gradient(at 20% 20%, rgba(187, 247, 208, 0.7) 0px, transparent 60%),
+                    radial-gradient(at 80% 80%, rgba(254, 243, 226, 0.7) 0px, transparent 60%);
+  background-attachment: fixed;
+}
+
